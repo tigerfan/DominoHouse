@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多米诺之屋：智能连锁反应谜题</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <h1>多米诺之屋</h1>
+            <div id="level-indicator">
+                <span>当前层级：</span>
+                <span id="current-level">第0层</span>
+            </div>
+        </header>
+
+        <main>
+            <div id="room-view">
+                <div id="room-canvas">
+                    <div class="room" id="room-entrance">
+                        <h3>玄关</h3>
+                        <div class="device" id="device-nightlight" data-device="nightlight">
+                            <span class="device-icon">💡</span>
+                            <span class="device-name">智能夜灯</span>
+                            <span class="device-status">关闭</span>
+                        </div>
+                        <div class="device" id="device-peephole" data-device="peephole">
+                            <span class="device-icon">👁️</span>
+                            <span class="device-name">智能猫眼</span>
+                            <span class="device-status">关闭</span>
+                        </div>
+                        <div class="device" id="device-security" data-device="security">
+                            <span class="device-icon">🔒</span>
+                            <span class="device-name">安防系统</span>
+                            <span class="device-status">待机</span>
+                        </div>
+                        <div class="device" id="device-weightscale" data-device="weightscale">
+                            <span class="device-icon">⚖️</span>
+                            <span class="device-name">智能体重秤</span>
+                            <span class="device-status">关闭</span>
+                        </div>
+                        <div class="device" id="device-thermostat" data-device="thermostat">
+                            <span class="device-icon">🌡️</span>
+                            <span class="device-name">智能恒温器</span>
+                            <span class="device-status">关闭</span>
+                        </div>
+                        <div class="device" id="device-window" data-device="window">
+                            <span class="device-icon">🪟</span>
+                            <span class="device-name">窗户传感器</span>
+                            <span class="device-status">开启</span>
+                        </div>
+                    </div>
+
+                    <div class="room" id="room-living">
+                        <h3>客厅</h3>
+                        <div class="device" id="device-speaker-living" data-device="speaker-living">
+                            <span class="device-icon">🔊</span>
+                            <span class="device-name">客厅音箱</span>
+                            <span class="device-status">100Hz</span>
+                        </div>
+                        <div class="device" id="device-robot" data-device="robot">
+                            <span class="device-icon">🤖</span>
+                            <span class="device-name">扫地机器人</span>
+                            <span class="device-status">停止</span>
+                        </div>
+                        <div class="device" id="device-tv" data-device="tv">
+                            <span class="device-icon">📺</span>
+                            <span class="device-name">智能电视</span>
+                            <span class="device-status">关闭</span>
+                        </div>
+                    </div>
+
+                    <div class="room" id="room-study">
+                        <h3>书房</h3>
+                        <div class="device" id="device-speaker-study" data-device="speaker-study">
+                            <span class="device-icon">🔊</span>
+                            <span class="device-name">书房音箱</span>
+                            <span class="device-status">1000Hz</span>
+                        </div>
+                        <div class="device" id="device-tablet" data-device="tablet">
+                            <span class="device-icon">📱</span>
+                            <span class="device-name">智能中控平板</span>
+                            <span class="device-status">电量低</span>
+                        </div>
+                        <div class="device" id="device-drawer-lock" data-device="drawer-lock">
+                            <span class="device-icon">🔐</span>
+                            <span class="device-name">抽屉智能锁</span>
+                            <span class="device-status">锁定</span>
+                        </div>
+                        <div class="device" id="device-vase" data-device="vase">
+                            <span class="device-icon">🏺</span>
+                            <span class="device-name">花瓶（带振动传感器）</span>
+                            <span class="device-status">静止</span>
+                        </div>
+                    </div>
+
+                    <div class="room" id="room-bedroom">
+                        <h3>卧室</h3>
+                        <div class="device" id="device-speaker-bedroom" data-device="speaker-bedroom">
+                            <span class="device-icon">🔊</span>
+                            <span class="device-name">卧室音箱</span>
+                            <span class="device-status">10000Hz</span>
+                        </div>
+                        <div class="device" id="device-curtain" data-device="curtain">
+                            <span class="device-icon">🪟</span>
+                            <span class="device-name">智能窗帘</span>
+                            <span class="device-status">全闭</span>
+                        </div>
+                        <div class="device" id="device-desk" data-device="desk">
+                            <span class="device-icon">🪑</span>
+                            <span class="device-name">升降桌</span>
+                            <span class="device-status">最低</span>
+                        </div>
+                        <div class="device" id="device-dryer" data-device="dryer">
+                            <span class="device-icon">🚿</span>
+                            <span class="device-name">智能晾衣架</span>
+                            <span class="device-status">最高</span>
+                        </div>
+                    </div>
+
+                    <div class="room" id="room-bathroom">
+                        <h3>浴室</h3>
+                        <div class="device" id="device-fan" data-device="fan">
+                            <span class="device-icon">💨</span>
+                            <span class="device-name">智能排风扇</span>
+                            <span class="device-status">关闭</span>
+                        </div>
+                        <div class="device" id="device-fishbowl" data-device="fishbowl">
+                            <span class="device-icon">🐠</span>
+                            <span class="device-name">鱼缸造浪泵</span>
+                            <span class="device-status">关闭</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="control-panel">
+                <div id="environment-display">
+                    <h3>环境监测</h3>
+                    <div class="sensor" id="sensor-temperature">
+                        <span class="sensor-name">温度</span>
+                        <span class="sensor-value">15℃</span>
+                    </div>
+                    <div class="sensor" id="sensor-humidity">
+                        <span class="sensor-name">湿度</span>
+                        <span class="sensor-value">30%</span>
+                    </div>
+                    <div class="sensor" id="sensor-light">
+                        <span class="sensor-name">光照</span>
+                        <span class="sensor-value">0lux</span>
+                    </div>
+                    <div class="sensor" id="sensor-noise">
+                        <span class="sensor-name">噪音</span>
+                        <span class="sensor-value">0dB</span>
+                    </div>
+                </div>
+
+                <div id="action-log">
+                    <h3>操作日志</h3>
+                    <div id="log-content">
+                        <p>游戏开始 - 别墅处于节能休眠模式</p>
+                    </div>
+                </div>
+
+                <div id="interactive-controls">
+                    <h3>控制面板</h3>
+                    <div id="manual-switch" class="control-group">
+                        <button id="btn-switch">手动机械开关</button>
+                    </div>
+                    <div id="window-control" class="control-group" style="display:none;">
+                        <button id="btn-close-windows">关闭所有窗户</button>
+                    </div>
+                    <div id="speaker-controls" class="control-group" style="display:none;">
+                        <label>客厅音箱：<input type="range" id="slider-speaker-living" min="100" max="10000" value="100"></label>
+                        <label>书房音箱：<input type="range" id="slider-speaker-study" min="100" max="10000" value="1000"></label>
+                        <label>卧室音箱：<input type="range" id="slider-speaker-bedroom" min="100" max="10000" value="10000"></label>
+                    </div>
+                    <div id="symphony-control" class="control-group" style="display:none;">
+                        <button id="btn-symphony">触发设备交响乐</button>
+                    </div>
+                    <div id="ballet-control" class="control-group" style="display:none;">
+                        <button id="btn-ballet">启动机械芭蕾</button>
+                    </div>
+                    <div id="environment-control" class="control-group" style="display:none;">
+                        <button id="btn-balance">环境平衡</button>
+                    </div>
+                    <div id="voice-input" class="control-group" style="display:none;">
+                        <input type="text" id="voice-text" placeholder="输入语音命令">
+                        <button id="btn-voice">发送</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div id="progress-bar">
+                <div id="progress-fill" style="width: 0%;"></div>
+            </div>
+            <div id="hint-box">
+                <p>提示：先找到手动开关</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
